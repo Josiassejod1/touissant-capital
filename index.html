@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Touissant Capital</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --black: #0a0804;
+    --gold: #c9993a;
+    --gold-light: #e8c472;
+    --gold-dim: #7a5a1e;
+    --cream: #f5efe4;
+    --cream-dark: #e8ddc8;
+    --red: #8b1a1a;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--black);
+    color: var(--cream);
+    font-family: 'Cormorant Garamond', serif;
+    overflow-x: hidden;
+  }
+
+  /* ── NOISE OVERLAY ── */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 1000;
+    opacity: 0.5;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    padding: 28px 48px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    mix-blend-mode: normal;
+  }
+
+  nav::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 48px; right: 48px;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--gold-dim), transparent);
+  }
+
+  .nav-logo {
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--gold);
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 40px;
+    list-style: none;
+  }
+
+  .nav-links a {
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--cream-dark);
+    text-decoration: none;
+    opacity: 0.7;
+    transition: opacity 0.3s, color 0.3s;
+  }
+
+  .nav-links a:hover { opacity: 1; color: var(--gold); }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 0 48px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  /* Radial gold glow */
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -60%);
+    width: 900px;
+    height: 900px;
+    background: radial-gradient(ellipse at center, rgba(201,153,58,0.08) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  /* Vertical rule accent */
+  .hero-rule {
+    position: absolute;
+    left: 48px;
+    top: 0; bottom: 0;
+    width: 1px;
+    background: linear-gradient(180deg, transparent 0%, var(--gold-dim) 30%, var(--gold-dim) 70%, transparent 100%);
+    opacity: 0.4;
+  }
+
+  .hero-eyebrow {
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.4em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 32px;
+    opacity: 0;
+    animation: fadeUp 0.8s ease 0.2s forwards;
+  }
+
+  .hero-title {
+    font-size: clamp(64px, 9vw, 130px);
+    font-weight: 300;
+    line-height: 0.95;
+    letter-spacing: -0.01em;
+    max-width: 900px;
+    opacity: 0;
+    animation: fadeUp 0.8s ease 0.4s forwards;
+  }
+
+  .hero-title em {
+    font-style: italic;
+    color: var(--gold-light);
+  }
+
+  .hero-divider {
+    width: 80px;
+    height: 1px;
+    background: var(--gold);
+    margin: 48px 0;
+    opacity: 0;
+    animation: fadeUp 0.8s ease 0.6s forwards;
+  }
+
+  .hero-sub {
+    font-size: clamp(18px, 2.5vw, 26px);
+    font-weight: 300;
+    font-style: italic;
+    color: var(--cream-dark);
+    max-width: 560px;
+    line-height: 1.5;
+    opacity: 0;
+    animation: fadeUp 0.8s ease 0.8s forwards;
+  }
+
+  /* ── SCROLL INDICATOR ── */
+  .scroll-hint {
+    position: absolute;
+    bottom: 48px;
+    right: 48px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    opacity: 0;
+    animation: fadeIn 1s ease 1.4s forwards;
+  }
+
+  .scroll-hint span {
+    font-family: 'Space Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--gold-dim);
+    writing-mode: vertical-rl;
+  }
+
+  .scroll-line {
+    width: 1px;
+    height: 60px;
+    background: linear-gradient(180deg, var(--gold-dim), transparent);
+    animation: pulse 2s ease-in-out infinite;
+  }
+
+  /* ── THESIS ── */
+  .section {
+    padding: 120px 48px;
+    position: relative;
+  }
+
+  .section-label {
+    font-family: 'Space Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.4em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 60px;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+  }
+
+  .section-label::after {
+    content: '';
+    flex: 1;
+    max-width: 60px;
+    height: 1px;
+    background: var(--gold-dim);
+  }
+
+  .thesis-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    max-width: 1100px;
+  }
+
+  .thesis-headline {
+    font-size: clamp(36px, 4vw, 56px);
+    font-weight: 300;
+    line-height: 1.1;
+    grid-column: 1 / -1;
+  }
+
+  .thesis-headline em { font-style: italic; color: var(--gold-light); }
+
+  .thesis-col p {
+    font-size: 18px;
+    font-weight: 300;
+    line-height: 1.8;
+    color: var(--cream-dark);
+    opacity: 0.85;
+  }
+
+  /* ── PORTFOLIO ── */
+  .portfolio {
+    padding: 80px 48px 120px;
+    background: linear-gradient(180deg, transparent, rgba(201,153,58,0.03) 50%, transparent);
+  }
+
+  .portfolio-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2px;
+    margin-top: 60px;
+    max-width: 1100px;
+  }
+
+  .portfolio-item {
+    position: relative;
+    padding: 52px 40px;
+    border: 1px solid rgba(201,153,58,0.12);
+    overflow: hidden;
+    cursor: default;
+    transition: border-color 0.4s;
+  }
+
+  .portfolio-item::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(201,153,58,0.06) 0%, transparent 60%);
+    opacity: 0;
+    transition: opacity 0.4s;
+  }
+
+  .portfolio-item:hover { border-color: rgba(201,153,58,0.4); }
+  .portfolio-item:hover::before { opacity: 1; }
+
+  .portfolio-num {
+    font-family: 'Space Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.3em;
+    color: var(--gold-dim);
+    margin-bottom: 32px;
+  }
+
+  .portfolio-name {
+    font-size: 34px;
+    font-weight: 300;
+    letter-spacing: -0.01em;
+    margin-bottom: 16px;
+    line-height: 1;
+  }
+
+  .portfolio-tag {
+    font-family: 'Space Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--gold);
+    opacity: 0.7;
+  }
+
+  .portfolio-accent {
+    position: absolute;
+    bottom: 24px;
+    right: 32px;
+    width: 32px;
+    height: 32px;
+    border-right: 1px solid var(--gold-dim);
+    border-bottom: 1px solid var(--gold-dim);
+    opacity: 0.3;
+    transition: opacity 0.4s, transform 0.4s;
+  }
+
+  .portfolio-item:hover .portfolio-accent {
+    opacity: 0.8;
+    transform: translate(4px, 4px);
+  }
+
+  /* ── QUOTE BAND ── */
+  .quote-band {
+    padding: 100px 48px;
+    border-top: 1px solid rgba(201,153,58,0.12);
+    border-bottom: 1px solid rgba(201,153,58,0.12);
+    display: flex;
+    align-items: center;
+    gap: 80px;
+    overflow: hidden;
+  }
+
+  .quote-mark {
+    font-size: 200px;
+    line-height: 1;
+    color: var(--gold);
+    opacity: 0.08;
+    font-style: italic;
+    flex-shrink: 0;
+    margin-top: -40px;
+  }
+
+  .quote-text {
+    font-size: clamp(24px, 3.5vw, 44px);
+    font-weight: 300;
+    font-style: italic;
+    line-height: 1.3;
+    max-width: 800px;
+    color: var(--cream);
+  }
+
+  .quote-text em { font-style: normal; color: var(--gold-light); }
+
+  /* ── FOOTER ── */
+  footer {
+    padding: 60px 48px;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    border-top: 1px solid rgba(201,153,58,0.1);
+  }
+
+  .footer-name {
+    font-size: 48px;
+    font-weight: 300;
+    letter-spacing: -0.02em;
+    line-height: 1;
+  }
+
+  .footer-name span { color: var(--gold); }
+
+  .footer-meta {
+    text-align: right;
+  }
+
+  .footer-meta p {
+    font-family: 'Space Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--gold-dim);
+    line-height: 2;
+  }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to   { opacity: 1; }
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50%       { opacity: 0.3; }
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 768px) {
+    nav, .hero, .section, .portfolio, .quote-band, footer {
+      padding-left: 24px;
+      padding-right: 24px;
+    }
+    nav::after { left: 24px; right: 24px; }
+    .hero-rule { left: 24px; }
+    .thesis-grid { grid-template-columns: 1fr; gap: 32px; }
+    .portfolio-grid { grid-template-columns: 1fr; }
+    .quote-band { flex-direction: column; gap: 16px; padding: 60px 24px; }
+    .quote-mark { font-size: 80px; }
+    footer { flex-direction: column; align-items: flex-start; gap: 32px; }
+    .footer-meta { text-align: left; }
+    .nav-links { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">Touissant Capital</div>
+  <ul class="nav-links">
+    <li><a href="#thesis">Thesis</a></li>
+    <li><a href="#portfolio">Portfolio</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-rule"></div>
+  <p class="hero-eyebrow">Venture Capital &nbsp;·&nbsp; Early Stage</p>
+  <h1 class="hero-title">
+    Deploy.<br>
+    <em>Liberate.</em><br>
+    Build.
+  </h1>
+  <div class="hero-divider"></div>
+  <p class="hero-sub">
+    Deploying capital to build, liberate, and empower the next generation of entrepreneurs.
+  </p>
+  <div class="scroll-hint">
+    <span>Scroll</span>
+    <div class="scroll-line"></div>
+  </div>
+</section>
+
+<!-- THESIS -->
+<section class="section" id="thesis">
+  <div class="section-label">Our Thesis</div>
+  <div class="thesis-grid">
+    <h2 class="thesis-headline">
+      Capital as an act of <em>liberation</em>.
+    </h2>
+    <div class="thesis-col">
+      <p>
+        We invest at the earliest stages — when the idea is raw, the founder is bold, and the market hasn't caught up yet. We back builders who are creating from lived experience, for communities that have been overlooked.
+      </p>
+    </div>
+    <div class="thesis-col">
+      <p>
+        Touissant Capital takes its name as a covenant. Like Toussaint Louverture, we believe that freedom isn't given — it's built. We put capital to work where it creates the most lasting change.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- PORTFOLIO -->
+<section class="portfolio" id="portfolio">
+  <div class="section-label">Portfolio</div>
+  <div class="portfolio-grid">
+
+    <div class="portfolio-item">
+      <div class="portfolio-num">001</div>
+      <div class="portfolio-name">Eat Okra</div>
+      <div class="portfolio-tag">Food &amp; Culture</div>
+      <div class="portfolio-accent"></div>
+    </div>
+
+    <div class="portfolio-item">
+      <div class="portfolio-num">002</div>
+      <div class="portfolio-name">Wealthmore</div>
+      <div class="portfolio-tag">Fintech</div>
+      <div class="portfolio-accent"></div>
+    </div>
+
+    <div class="portfolio-item">
+      <div class="portfolio-num">003</div>
+      <div class="portfolio-name">Outing</div>
+      <div class="portfolio-tag">Community</div>
+      <div class="portfolio-accent"></div>
+    </div>
+
+  </div>
+</section>
+
+<!-- QUOTE BAND -->
+<div class="quote-band">
+  <div class="quote-mark">"</div>
+  <p class="quote-text">
+    The next generation of great companies will be built by founders who know what it means to <em>need</em> the product they're creating.
+  </p>
+</div>
+
+<!-- FOOTER -->
+<footer id="contact">
+  <div class="footer-name">
+    Touissant<br><span>Capital</span>
+  </div>
+  <div class="footer-meta">
+    <p>Early Stage Venture</p>
+    <p>Building the Future</p>
+    <p style="margin-top:16px; color: rgba(201,153,58,0.5);">© 2026 Touissant Capital</p>
+  </div>
+</footer>
+
+</body>
+</html>
