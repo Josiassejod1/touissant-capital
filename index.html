@@ -16,11 +16,17 @@
 <meta property="og:title" content="Touissant Capital — Early Stage Venture Capital">
 <meta property="og:description" content="Deploying capital to build, liberate, and empower the next generation of entrepreneurs. Early-stage venture investing in founders creating from lived experience.">
 <meta property="og:site_name" content="Touissant Capital">
+<meta property="og:image" content="https://touissantcapital.com/logo.png">
+<meta property="og:image:width" content="1024">
+<meta property="og:image:height" content="1024">
+<meta property="og:image:alt" content="Touissant Capital — ornate tricorn hat with sword emblem">
 
 <!-- Twitter Card -->
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Touissant Capital — Early Stage Venture Capital">
 <meta name="twitter:description" content="Deploying capital to build, liberate, and empower the next generation of entrepreneurs.">
+<meta name="twitter:image" content="https://touissantcapital.com/logo.png">
+<meta name="twitter:image:alt" content="Touissant Capital emblem">
 
 <!-- Schema.org Structured Data -->
 <script type="application/ld+json">
@@ -90,11 +96,20 @@
   }
 
   .nav-logo {
+    display: flex;
+    align-items: center;
+    gap: 14px;
     font-family: 'Space Mono', monospace;
     font-size: 11px;
     letter-spacing: 0.3em;
     text-transform: uppercase;
     color: var(--gold);
+  }
+
+  .nav-logo img {
+    width: 36px;
+    height: 36px;
+    object-fit: contain;
   }
 
   .nav-links {
@@ -146,6 +161,15 @@
     width: 1px;
     background: linear-gradient(180deg, transparent 0%, var(--gold-dim) 30%, var(--gold-dim) 70%, transparent 100%);
     opacity: 0.4;
+  }
+
+  .hero-emblem {
+    width: clamp(100px, 12vw, 160px);
+    height: clamp(100px, 12vw, 160px);
+    object-fit: contain;
+    margin-bottom: 40px;
+    opacity: 0;
+    animation: fadeUp 0.8s ease 0.1s forwards;
   }
 
   .hero-eyebrow {
@@ -588,7 +612,10 @@
 
 <!-- NAV -->
 <nav aria-label="Main navigation">
-  <div class="nav-logo">Touissant Capital</div>
+  <div class="nav-logo">
+    <img src="logo.png" alt="Touissant Capital emblem">
+    Touissant Capital
+  </div>
   <ul class="nav-links">
     <li><a href="#thesis">Thesis</a></li>
     <li><a href="#portfolio">Portfolio</a></li>
@@ -599,6 +626,7 @@
 <!-- HERO -->
 <section class="hero" aria-label="Hero">
   <div class="hero-rule" aria-hidden="true"></div>
+  <img src="logo.png" alt="Touissant Capital emblem" class="hero-emblem">
   <p class="hero-eyebrow">Venture Capital &nbsp;·&nbsp; Early Stage</p>
   <h1 class="hero-title">
     Deploy.<br>
