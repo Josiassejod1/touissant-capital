@@ -333,6 +333,12 @@
   .portfolio-item:hover { border-color: rgba(201,153,58,0.4); }
   .portfolio-item:hover::before { opacity: 1; }
 
+  .portfolio-link {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+  }
+
   .portfolio-num {
     font-family: 'Space Mono', monospace;
     font-size: 9px;
@@ -670,6 +676,7 @@
   <div class="portfolio-grid">
 
     <article class="portfolio-item">
+      <a href="https://www.eatokra.com/" target="_blank" rel="noopener noreferrer" class="portfolio-link" aria-label="Eat Okra"></a>
       <div class="portfolio-num" aria-hidden="true">001</div>
       <h3 class="portfolio-name">Eat Okra</h3>
       <div class="portfolio-tag">Food &amp; Culture</div>
@@ -677,6 +684,7 @@
     </article>
 
     <article class="portfolio-item">
+      <a href="https://www.wealthmore.net/" target="_blank" rel="noopener noreferrer" class="portfolio-link" aria-label="Wealthmore"></a>
       <div class="portfolio-num" aria-hidden="true">002</div>
       <h3 class="portfolio-name">Wealthmore</h3>
       <div class="portfolio-tag">Fintech</div>
@@ -684,9 +692,18 @@
     </article>
 
     <article class="portfolio-item">
+      <a href="https://www.joinouting.com/" target="_blank" rel="noopener noreferrer" class="portfolio-link" aria-label="Outing"></a>
       <div class="portfolio-num" aria-hidden="true">003</div>
       <h3 class="portfolio-name">Outing</h3>
       <div class="portfolio-tag">Community</div>
+      <div class="portfolio-accent" aria-hidden="true"></div>
+    </article>
+
+    <article class="portfolio-item">
+      <a href="https://curlmix.com/" target="_blank" rel="noopener noreferrer" class="portfolio-link" aria-label="CurlMix"></a>
+      <div class="portfolio-num" aria-hidden="true">004</div>
+      <h3 class="portfolio-name">CurlMix</h3>
+      <div class="portfolio-tag">Beauty &amp; Wellness</div>
       <div class="portfolio-accent" aria-hidden="true"></div>
     </article>
 
